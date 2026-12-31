@@ -272,33 +272,38 @@
             z-index: 2
         }
 
-        .profile-card {
-            transform-style: preserve-3d;
-            transform: rotateY(-8deg) rotateX(3deg) rotateZ(2deg);
-            transition: transform .25s ease-out;
-            position: relative;
-            z-index: 2;
-            width: 320px;
-            height: 405px;
-            padding: 10px;
-            border: 1px solid #a4c3ff66;
-            border-radius: 24px;
-            background: linear-gradient(145deg, #263653d9, #10172bcc);
-            box-shadow: 20px 28px 65px #0009, 0 0 70px #577aff25
+        .about-profile {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px
         }
 
-        .profile-card picture,
-        .profile-card img {
-            width: 100%;
-            height: 100%;
+        .about-profile picture,
+        .about-profile img {
+            width: 106px;
+            height: 106px;
+            flex: 0 0 106px;
             display: block
         }
 
-        .profile-card img {
+        .about-profile img {
             object-fit: cover;
-            object-position: center 22%;
-            border-radius: 17px;
+            object-position: center 18%;
+            border: 1px solid #a4c3ff66;
+            border-radius: 18px;
             background: #f4f3ef
+        }
+
+        .about-profile-copy strong {
+            display: block;
+            margin-bottom: 5px
+        }
+
+        .about-profile-copy span {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6
         }
 
         .phone {
@@ -1176,12 +1181,22 @@
                     <div class="halo"></div>
                     <div class="orbit"></div>
                     <div class="orbit two"></div>
-                    <div class="profile-card" id="phone">
-                        <picture>
-                            <source srcset="assets/gowthaman-ravichandran.webp" type="image/webp">
-                            <img src="assets/gowthaman-ravichandran.png"
-                                alt="Gowthaman Ravichandran, Senior Flutter Developer" width="768" height="768">
-                        </picture>
+                    <div class="phone-wrap" id="phone">
+                        <div class="phone">
+                            <div class="screen">
+                                <div class="screen-head">FLUTTER / MOBILE</div>
+                                <h3>Documents</h3>
+                                <p>Thoughtful mobile experiences.</p>
+                                <div class="doc">
+                                    <div class="bar"></div>
+                                    <div class="bar short"></div>
+                                    <div class="bar"></div>
+                                    <div class="signature">Flutter Developer</div>
+                                    <div class="signed">✓ Production ready</div>
+                                </div>
+                                <div class="screen-btn">Explore projects →</div>
+                            </div>
+                        </div>
                     </div>
                     <div class="float-card card-a"><strong>50+</strong><small>Production releases</small></div>
                     <div class="float-card card-b"><strong>Flutter ✦</strong><small>Cross-platform specialist</small>
@@ -1212,6 +1227,17 @@
                 </div>
                 <div class="panel">
                     <h3>What drives my work</h3>
+                    <div class="about-profile">
+                        <picture>
+                            <source srcset="assets/gowthaman-ravichandran.webp" type="image/webp">
+                            <img src="assets/gowthaman-ravichandran.png"
+                                alt="Gowthaman Ravichandran" width="768" height="768">
+                        </picture>
+                        <div class="about-profile-copy">
+                            <strong>Gowthaman Ravichandran</strong>
+                            <span>Senior Flutter Developer</span>
+                        </div>
+                    </div>
                     <div class="mini-list">
                         <div class="mini"><b>◇</b> Clean, scalable architecture</div>
                         <div class="mini"><b>↗</b> Smooth, accessible mobile UX</div>
@@ -1512,10 +1538,10 @@
                     const x = (e.clientX - r.left) / r.width - 0.5;
                     const y = (e.clientY - r.top) / r.height - 0.5;
                     phone.style.transform =
-                        `rotateY(${-8 + x * 14}deg) rotateX(${3 - y * 10}deg) rotateZ(2deg)`;
+                        `rotateY(${-22 + x * 24}deg) rotateX(${9 - y * 18}deg) rotateZ(4deg)`;
                 });
                 visual.addEventListener('pointerleave', () => {
-                    phone.style.transform = 'rotateY(-8deg) rotateX(3deg) rotateZ(2deg)';
+                    phone.style.transform = 'rotateY(-22deg) rotateX(9deg) rotateZ(4deg)';
                 });
             }
             if ('IntersectionObserver' in window && !reduced) {
